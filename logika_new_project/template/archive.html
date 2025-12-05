@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Архів</title>
+    <link rel="stylesheet" href="static/style_main.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-buttons">
+            <a href="{{url_for('main')}}">Головна сторінка</a>
+            <a href="{{url_for('events')}}">Поточні події</a>
+            <a href="{{url_for('edits')}}">Нові редагування</a>
+            <a href="{{url_for('new-pages')}}">Нові сторінки</a>
+            <a href="{{url_for('random')}}">Випадкова стаття</a>
+            <a href="{{url_for('special')}}">Спеціальні сторінки</a>
+            <a href="{{url_for('community')}}">Портал спільноти</a>
+            <a href="{{url_for('knaipa')}}">Кнайпа</a>
+            <a href="{{url_for('help')}}">Довідка</a>
+            <a href="{{url_for('media')}}">Сторінка для медіа</a>
+            <a href="{{url_for('profile')}}">Профіль</a>
+        </div>
+    </nav>
+    <header>
+        <div class="left-section">
+            <a href="{{url_for('main')}}" class="logo-link">
+                <div class="logo">
+                    <img src="static/enc_icon.jpg" alt="Logo" />
+                    <strong>Енциклопедія+</strong>
+                </div>
+            </a>
+            <form class="search-bar" method="GET" action="/search">
+                <input type="text" name="q" placeholder="Пошук в Енциклопедія+"/>
+                <button type="submit">Знайти</button>
+            </form>
+        </div>
+        
+    </header>
+    <main class="policy-page">
+        <div class="container">
+            <aside class="sidebar">
+                <div class="menu-title">Зміст</div>
+                <ul class="toc">
+                    <li><a href="#intro">Вступ</a></li>
+                    <li><a href="#dates1">13 квітня — 12 травня 2025</a></li>
+                    <li><a href="#dates2">12 травня — 22 червня 2025</a></li>
+                    <li><a href="#dates3">З 22 червня 2025</a></li>
+                </ul>
+            </aside>
+
+            <section class="content">
+                <h2 id="intro">Енциклопедія+: Архів</h2>
+                <h3 id="dates1">13 квітня — 12 травня 2025</h3>
+                <ul>
+                    <li>Автор першого українського посібника для гри на гітарі відомий також як композитор, що написав музику до гімну України</li>
+                    <li>На картині «Нічна варта» (на мал.) зображена денна сцена — просто лак, що вкриває зображення, потемнів з часом</li>
+                    <li>«Бабуся спортивної гімнастики» вперше стала чемпіонкою світу ще за часів СРСР, але й у майже 50 років перемагає втричі молодших суперниць</li>
+                    <li>Вимерла амфібія-бумеранг (на мал.) стала прототипом для покемона-літака</li>
+                    <li>На відкриття Америки, крім Колумба, претендують вікінги, тамплієри, єгиптяни, греки, євреї, китайці та японці</li>
+                </ul>
+                <h3 id="dates2">12 травня — 22 червня 2025</h3>
+                <ul>
+                    <li>Колір «оло» бачило лише п'ять людей у світі</li>
+                    <li>Ці стародавні організми (на мал.) свого часу вважали за хвойні, водорості, гриби, лишайники та нарешті — за невідомо-що</li>
+                    <li>У XX столітті у США за вбивство публічно стратили принаймні двох слоних — Мері повішенням, Топсі — за допомогою змінного струму</li>
+                    <li>Розробка механічного «комп'ютера» коштувала як 20 паровозів</li>
+                    <li>Пікірувальники та нічні бомбардувальники вийшли з ужитку після Другої світової, однак українські інженери реінкарнували їх у вигляді дронів</li>
+                </ul>
+                <h3 id="dates3">З 22 червня 2025</h3>
+                <ul>
+                    <li>Сюжет опери французького шахіста ліг в основу комедії класика української літератури</li>
+                    <li>Найяскравіші об'єкти нашого всесвіту (на зобр.) утворені найтемнішими</li>
+                    <li>Словесна бійка американського та канадського реперів встановила рекорд за кількістю премій «Греммі»</li>
+                    <li>Зелений пояс Європи з'явився на місці Залізної завіси</li>
+                    <li>Розробник відомої серії хорор-відеоігор до своєї популярності займався створенням християнських мультфільмів</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <hr>
+        <p>Цю сторінку востаннє відредаговано о 00:00, 00 місяця 2025.</p>
+        <p>Текст доступний на умовах ліцензії <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk">Creative Commons Attribution-ShareAlike</a>; також можуть діяти додаткові умови. Детальніше див. <a href="#">Умови використання</a>.</p>
+        <div class="footer-links">
+            <a href="{{url_for('privacy')}}">Політика конфіденційності</a>
+            <a href="{{url_for('about')}}">Про Енциклопедію+</a>
+            <a href="{{url_for('disclaimer')}}">Відмова від відповідальності</a>
+            <a href="{{url_for('feedback')}}">Зворотний зв’язок</a>
+            <a href="{{url_for('conduct')}}">Кодекс поведінки</a>
+            <a href="{{url_for('developers')}}">Розробники</a>
+            <a href="{{url_for('statistics')}}">Статистика</a>
+            <a href="{{url_for('cookie')}}">Куки</a>
+        </div>
+    </footer>
+</body>
+</html>

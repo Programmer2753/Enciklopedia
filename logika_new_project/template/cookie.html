@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie</title>
+    <link rel="stylesheet" href="static/style_main.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-buttons">
+            <a href="{{url_for('main')}}">Головна сторінка</a>
+            <a href="{{url_for('events')}}">Поточні події</a>
+            <a href="{{url_for('edits')}}">Нові редагування</a>
+            <a href="{{url_for('new-pages')}}">Нові сторінки</a>
+            <a href="{{url_for('random')}}">Випадкова стаття</a>
+            <a href="{{url_for('special')}}">Спеціальні сторінки</a>
+            <a href="{{url_for('community')}}">Портал спільноти</a>
+            <a href="{{url_for('knaipa')}}">Кнайпа</a>
+            <a href="{{url_for('help')}}">Довідка</a>
+            <a href="{{url_for('media')}}">Сторінка для медіа</a>
+            <a href="{{url_for('profile')}}">Профіль</a>
+        </div>
+    </nav>
+    <header>
+        <div class="left-section">
+            <a href="{{url_for('main')}}" class="logo-link">
+                <div class="logo">
+                    <img src="static/enc_icon.jpg" alt="Logo" />
+                    <strong>Енциклопедія+</strong>
+                </div>
+            </a>
+            <form class="search-bar" method="GET" action="/search">
+                <input type="text" name="q" placeholder="Пошук в Енциклопедія+"/>
+                <button type="submit">Знайти</button>
+            </form>
+        </div>
+        
+    </header>
+    <main class="policy-page">
+        <div class="container">
+            <section class="content">
+                <h2>Wikimedia Cookie Statement</h2>
+                <p>As stated in our Privacy Policy, Wikimedia believes strongly in the values of privacy and transparency. To that end, we have created this Cookie Statement as a clear reference guide to the use of cookies on Wikimedia Sites. This Cookie Statement explains how we use cookies (and other locally stored data technologies), how we use third-party cookies, and how you can manage your cookie options. For more information on our privacy practices, please visit our Privacy Policy.</p>
+                <p>The Wikimedia Foundation, the non-profit organization that hosts the Wikimedia Sites, actively collects some types of information with a variety of commonly-used technologies. These generally include tracking pixels, JavaScript, and a variety of "locally stored data" technologies, such as cookies and local storage.</p>
+                <h2>What is a cookie?</h2>
+                <p>A "cookie" is a tiny data file that we transfer onto your computer, mobile phone, or any other device that you use to access the Wikimedia Sites, and is generally used for authentication and tracking. Every cookie expires after a certain period of time, but that period varies depending on what the cookie is used for and how your browser is configured.</p>
+                <p>Cookies are often categorized based on how long they remain active before they expire. A "session" cookie is one that generally expires when you close your web browser or mobile application. A "persistent" cookie is one that remains in your device, even after you close your browser or mobile application.  A persistent cookie expires according to the duration set by us, or when you delete it manually. You can learn more about cookies on Wikipedia.</p>
+                <p>You may remove or disable cookies through your browser settings. For more information on how to manage your cookie options, please see Section 3 of this Cookie Statement below.</p>
+                <p>For more information on this and other key terms that may be relevant, please read through our Privacy Policy Glossary.</p>
+                <h2>What types of cookies does Wikimedia use and for what purposes?</h2>
+                <p>Cookies are not required in order to read or edit the Wikimedia Sites. We use the information we receive from cookies and other locally stored data technologies to make your experience with the Wikimedia Sites safer and better, to gain a greater understanding of user preferences and interactions with the Wikimedia Sites, and to generally improve our services. Cookies are required in order to login and for your edits to be associated to a user account; without cookies, your edits will be anonymous and unassociated with an account.</p>
+                <p>We use cookies, JavaScript, tracking pixels, and other locally stored data technologies to accomplish different purposes. Below is a list of the categories of cookies we use and what they are used for.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <hr>
+        <p>Цю сторінку востаннє відредаговано о 00:00, 00 місяця 2025.</p>
+        <p>Текст доступний на умовах ліцензії <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk">Creative Commons Attribution-ShareAlike</a>; також можуть діяти додаткові умови. Детальніше див. <a href="{{url_for('privacy')}}">Умови використання</a>.</p>
+        <div class="footer-links">
+            <a href="{{url_for('privacy')}}">Політика конфіденційності</a>
+            <a href="{{url_for('about')}}">Про Енциклопедію+</a>
+            <a href="{{url_for('disclaimer')}}">Відмова від відповідальності</a>
+            <a href="{{url_for('feedback')}}">Зворотний зв’язок</a>
+            <a href="{{url_for('conduct')}}">Кодекс поведінки</a>
+            <a href="{{url_for('developers')}}">Розробники</a>
+            <a href="{{url_for('statistics')}}">Статистика</a>
+            <a href="{{url_for('cookie')}}">Куки</a>
+        </div>
+    </footer>
+</body>
+</html>

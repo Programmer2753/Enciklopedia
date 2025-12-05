@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поточні події</title>
+    <link rel="stylesheet" href="static/style_events.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-buttons">
+            <a href="{{url_for('main')}}">Головна сторінка</a>
+            <a href="{{url_for('events')}}">Поточні події</a>
+            <a href="{{url_for('edits')}}">Нові редагування</a>
+            <a href="{{url_for('new-pages')}}">Нові сторінки</a>
+            <a href="{{url_for('random')}}">Випадкова стаття</a>
+            <a href="{{url_for('special')}}">Спеціальні сторінки</a>
+            <a href="{{url_for('community')}}">Портал спільноти</a>
+            <a href="{{url_for('knaipa')}}">Кнайпа</a>
+            <a href="{{url_for('help')}}">Довідка</a>
+            <a href="{{url_for('media')}}">Сторінка для медіа</a>
+            <a href="{{url_for('profile')}}">Профіль</a>
+        </div>
+    </nav>
+    <header>
+        <div class="left-section">
+            <a href="{{url_for('main')}}" class="logo-link">
+                <div class="logo">
+                    <img src="static/enc_icon.jpg" alt="Logo" />
+                    <strong>Енциклопедія+</strong>
+                </div>
+            </a>
+            <form class="search-bar" method="GET" action="/search">
+                <input type="text" name="q" placeholder="Пошук в Енциклопедія+"/>
+                <button type="submit">Знайти</button>
+            </form>
+        </div>
+        
+    </header>
+    
+    <main class="policy-page">
+        <h1>Портал «Поточні події»</h1>
+        <p>Проєкт «Поточні події» створено для написання статей про події, що тепер відбуваються. У цього проєкту є головна принципова відмінність від «новин» — це енциклопедичний проєкт, він містить в собі інформацію про недавні чи поточні події, які мають енциклопедичну значущість. Поточні події варто додавати з посиланням на авторитетні джерела. Це — найкращий спосіб стимулювати написання і розвиток статей про події та явища. Події додаються на порталі «Останні новини». Така практика застосовується в багатьох вікіпедіях (навіть менших за українську), чому б і нам не перейняти цей досвід?</p>
+    </main>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Останні новини</h2>
+                {% for month, dates in grouped_news.items() %}
+                <h3>{{ month }}</h3>
+                <ul>
+                    {% for date, articles in dates.items() %}
+                    <li><strong>{{ date }}</strong>
+                        <ul>
+                        {% for article in articles %}
+                            <li><a href="{{ article.link }}" target="_blank">{{ article.title }}</a></li>
+                        {% endfor %}
+                        </ul>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Вікіновини</h2>
+                <p>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Wikinews-logo.svg/60px-Wikinews-logo.svg.png" style="float: right; height: 25px;">
+                    <a href="{{url_for('news')}}">«Вікіновини»</a> (<em>англ. Wikinews</em>) — відкрите новинне інтернет-видання, яке створюють неоплачувані дописувачі. Технологія й принципи написання новинних статей у Вікіновинах такі ж, як в інших виданнях фонду «Вікімедіа», — некомерційної організації, що підтримує Вікіновини.
+                </p>
+                <strong><a href="{{url_for('news')}}" class="read-more">Читати далі</a></strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Новини спільноти Енциклопедії+</h2>
+                <p></p>
+                <strong><a href="#" class="read-more">Читати далі</a></strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Війна в Україні</h2>
+                <p>
+                    <ul>
+                        <li>Російсько-українська війна (з 2014)</li>
+                        <li>Війна на сході України</li>
+                        <li>Російське вторгнення в Україну (з 2022)</li>
+                        <li>Тимчасово окуповані території України</li>
+                        <li>Бої в Бєлгородській та Курській областях (2024)</li>
+                        <li>Хронологія російського вторгнення в Україну (з 2022) (травень  • червень)</li>
+                        <li>Втрати силових структур України внаслідок російського вторгнення в Україну (травень  • червень)</li>
+                        <li>Удари по житловій забудові України під час російсько-української війни (травень  • червень)</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Міжнародні конфлікти</h2>
+                <p>
+                    <ul>
+                        <li>Війна між Ізраїлем та Хамасом</li>
+                        <li>Військова операція проти Ісламської держави</li>
+                        <li>Блокада Ізраїлем сектора Гази (2023)</li>
+                        <li>Інтервенція Росії в Сирію</li>
+                        <li>Протести в Грузії (2023—2024)</li>
+                        <li>Венесуельсько-гаянська криза (2023)</li>
+                        <li>Протести в Ірані (з 2022)</li>
+                        <li>Конфлікт в Еквадорі (2024)</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Лиха, катастрофи, теракти</h2>
+                <p>
+                    <ul>
+                        <li>Список померлих 2025 року</li>
+                        <li>Замах на Дональда Трампа</li>
+                        <li>Вбивство Хінд Раджаб</li>
+                        <li>Теракт у «Крокус-Сіті Голлі»</li>
+                        <li>Катастрофа гелікоптера у Варзакані</li>
+                        <li>Зіткнення в аеропорту Ханеда</li>
+                        <li>Землетрус у Японському морі (2024)</li>
+                        <li>Землетрус на Тайвані (2024)</li>
+                        <li>Вибухи в Кермані</li>
+                        <li>Циклон Чідо</li>
+                        <li>Лісові пожежі в Каліфорнії (2025)●</li>
+                        <li>Палісейдська пожежа﻿[в інших мовах]</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Політика та суспільство</h2>
+                <p>
+                    <ul>
+                        <li>Президентство Володимира Зеленського</li>
+                        <li>Вступ України до Європейського Союзу</li>
+                        <li>Відносини Україна — НАТО</li>
+                        <li>Зовнішня політика України</li>
+                        <li>Відносини Україна — Європейський Союз</li>
+                        <li>Українсько-американські відносини</li>
+                        <li>Українсько-польські відносини</li>
+                        <li>Візити лідерів іноземних держав в Україну під час російського вторгнення</li>
+                        <li>Зустрічі у форматі «Рамштайн»</li>
+                        <li>Президентські вибори в Росії 2024</li>
+                        <li>Президентські вибори у США 2024</li>
+                        <li>Свята і пам'ятні дні в Україні</li>
+                        <li>Перехід церковних громад до ПЦУ</li>
+                        <li>Перелік громад, що змінили церковну юрисдикцію з УПЦ (МП) на ПЦУ (2024)</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Наука і технології</h2>
+                <p>
+                    <ul>
+                        <li>ChatGPT</li>
+                        <li>DeepSeek</li>
+                        <li>Europa Clipper</li>
+                        <li>Agility Robotics</li>
+                        <li>Аксіон</li>
+                        <li>Артеміда-2</li>
+                        <li>Великий синоптичний оглядовий телескоп</li>
+                        <li>Квантовий комп'ютер</li>
+                        <li>6G</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Культура</h2>
+                <p>
+                    <ul>
+                        <li>Національна премія України імені Тараса Шевченка — лауреати 2024 року</li>
+                        <li>67-ма церемонія «Греммі»</li>
+                        <li>Пісенний конкурс Євробачення 2025</li>
+                        <li>Оскар (96-та церемонія вручення)</li>
+                        <li>Премія Гільдії кіноакторів США (2024)</li>
+                        <li>Театральні прем'єри (2024)</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Спорт</h2>
+                <p>
+                    <ul>
+                        <li>Чемпіонат світу з фігурного катання 2025</li>
+                        <li>Відкритий чемпіонат Австралії з тенісу 2025</li>
+                        <li>Ліга чемпіонів УЄФА 2024—2025</li>
+                        <li>Ліга Європи УЄФА 2024—2025</li>
+                        <li>Ліга конференцій УЄФА 2024—2025</li>
+                        <li>Літні Олімпійські ігри 2024</li>
+                        <li>Формула-1 — Чемпіонат 2024</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-article-wrapper">
+        <div class="featured-article">
+            <div class="article-header">
+                <h2>Пандемія</h2>
+                <p>
+                    <ul>
+                        <li>Коронавірусна хвороба 2019</li>
+                        <li>Пандемія коронавірусної хвороби 2019</li>
+                        <li>Хронологія поширення коронавірусної хвороби COVID-19</li>
+                        <li>Коронавірусна хвороба 2019 в Україні</li>
+                        <li>SARS-CoV-2</li>
+                        <li>Список померлих від COVID-19</li>
+                        <li>Вакцина проти COVID-19</li>
+                        <li>Соціально-економічні наслідки пандемії COVID-19</li>
+                        <li>Рецесія, спричинена пандемією COVID-19</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <hr>
+        <p>Цю сторінку востаннє відредаговано о 00:00, 00 місяця 2025.</p>
+        <p>Текст доступний на умовах ліцензії <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk">Creative Commons Attribution-ShareAlike</a>; також можуть діяти додаткові умови. Детальніше див. <a href="{{url_for('privacy')}}">Умови використання</a>.</p>
+        <div class="footer-links">
+            <a href="{{url_for('privacy')}}">Політика конфіденційності</a>
+            <a href="{{url_for('about')}}">Про Енциклопедію+</a>
+            <a href="{{url_for('disclaimer')}}">Відмова від відповідальності</a>
+            <a href="{{url_for('feedback')}}">Зворотний зв’язок</a>
+            <a href="{{url_for('conduct')}}">Кодекс поведінки</a>
+            <a href="{{url_for('developers')}}">Розробники</a>
+            <a href="{{url_for('statistics')}}">Статистика</a>
+            <a href="{{url_for('cookie')}}">Куки</a>
+        </div>
+    </footer>
+    
+    <script>
+    function toggleDropdown(element) {
+        document.querySelectorAll('.menu-toggle').forEach(el => {
+        if (el !== element) el.classList.remove('active');
+        });
+        element.classList.toggle('active');
+    }
+
+    document.addEventListener('click', function (e) {
+        const toggle = e.target.closest('.menu-toggle');
+        if (!toggle) {
+        document.querySelectorAll('.menu-toggle').forEach(el => el.classList.remove('active'));
+        }
+    });
+
+    function toggleLangMenu() {
+        document.getElementById('lang-menu').classList.toggle('hidden');
+    }
+
+    function filterLangs(input) {
+        const filter = input.value.toLowerCase();
+        const items = document.querySelectorAll('.lang-menu li');
+        items.forEach(item => {
+            item.style.display = item.textContent.toLowerCase().includes(filter) ? 'block' : 'none';
+        });
+    }
+    document.addEventListener('click', function(event) {
+        const langMenu = document.getElementById('lang-menu');
+        const button = document.querySelector('.language-selector button');
+        const isClickInside = langMenu.contains(event.target) || button.contains(event.target);
+
+        if (!isClickInside) {
+            langMenu.classList.add('hidden');
+        }
+    });
+
+    </script>
+</body>
+</html>

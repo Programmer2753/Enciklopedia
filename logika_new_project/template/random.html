@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Випадкова стаття</title>
+    <link rel="stylesheet" href="static/style_main.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-buttons">
+            <a href="{{url_for('main')}}">Головна сторінка</a>
+            <a href="{{url_for('events')}}">Поточні події</a>
+            <a href="{{url_for('edits')}}">Нові редагування</a>
+            <a href="{{url_for('new-pages')}}">Нові сторінки</a>
+            <a href="{{url_for('random')}}">Випадкова стаття</a>
+            <a href="{{url_for('special')}}">Спеціальні сторінки</a>
+            <a href="{{url_for('community')}}">Портал спільноти</a>
+            <a href="{{url_for('knaipa')}}">Кнайпа</a>
+            <a href="{{url_for('help')}}">Довідка</a>
+            <a href="{{url_for('media')}}">Сторінка для медіа</a>
+            <a href="{{url_for('profile')}}">Профіль</a>
+        </div>
+    </nav>
+    <header>
+        <div class="left-section">
+            <a href="{{url_for('main')}}" class="logo-link">
+                <div class="logo">
+                    <img src="static/enc_icon.jpg" alt="Logo" />
+                    <strong>Енциклопедія+</strong>
+                </div>
+            </a>
+            <form class="search-bar" method="GET" action="/search">
+                <input type="text" name="q" placeholder="Пошук в Енциклопедія+"/>
+                <button type="submit">Знайти</button>
+            </form>
+        </div>
+        
+    </header>
+    <main class="policy-page">
+        <div class="container">
+            <section class="content">
+                <h2>Випадкова стаття наразі недоступна</h2>
+    <footer class="footer">
+        <hr>
+        <p>Цю сторінку востаннє відредаговано о 00:00, 00 місяця 2025.</p>
+        <p>Текст доступний на умовах ліцензії <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk">Creative Commons Attribution-ShareAlike</a>; також можуть діяти додаткові умови. Детальніше див. <a href="{{url_for('privacy')}}">Умови використання</a>.</p>
+        <div class="footer-links">
+            <a href="{{url_for('privacy')}}">Політика конфіденційності</a>
+            <a href="{{url_for('about')}}">Про Енциклопедію+</a>
+            <a href="{{url_for('disclaimer')}}">Відмова від відповідальності</a>
+            <a href="{{url_for('feedback')}}">Зворотний зв’язок</a>
+            <a href="{{url_for('conduct')}}">Кодекс поведінки</a>
+            <a href="{{url_for('developers')}}">Розробники</a>
+            <a href="{{url_for('statistics')}}">Статистика</a>
+            <a href="{{url_for('cookie')}}">Куки</a>
+        </div>
+    </footer>
+</body>
+</html>

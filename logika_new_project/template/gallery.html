@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея</title>
+    <link rel="stylesheet" href="static/style_main.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-buttons">
+            <a href="{{url_for('main')}}">Головна сторінка</a>
+            <a href="{{url_for('events')}}">Поточні події</a>
+            <a href="{{url_for('edits')}}">Нові редагування</a>
+            <a href="{{url_for('new-pages')}}">Нові сторінки</a>
+            <a href="{{url_for('random')}}">Випадкова стаття</a>
+            <a href="{{url_for('special')}}">Спеціальні сторінки</a>
+            <a href="{{url_for('community')}}">Портал спільноти</a>
+            <a href="{{url_for('knaipa')}}">Кнайпа</a>
+            <a href="{{url_for('help')}}">Довідка</a>
+            <a href="{{url_for('media')}}">Сторінка для медіа</a>
+            <a href="{{url_for('profile')}}">Профіль</a>
+        </div>
+    </nav>
+    <header>
+        <div class="left-section">
+            <a href="{{url_for('main')}}" class="logo-link">
+                <div class="logo">
+                    <img src="static/enc_icon.jpg" alt="Logo" />
+                    <strong>Енциклопедія+</strong>
+                </div>
+            </a>
+            <form class="search-bar" method="GET" action="/search">
+                <input type="text" name="q" placeholder="Пошук в Енциклопедія+"/>
+                <button type="submit">Знайти</button>
+            </form>
+        </div>
+        <a href="{{url_for('profile')}}">{{ us_login }}</a>
+    </header>
+    <main class="policy-page">
+        <div class="container">
+            <section class="content">
+                <h1>Енциклопедія+: Зображення дня</h1>
+                <p>Зображення дня — вибрані зображення, призначені для показу на Головній сторінці Енциклопедії+.</p>
+                <h2>Зображення на наступні 30 днів</h2>
+                <div class="image-card">
+                    <h2>24 червня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/G%C3%B6ttingen_asv2022-06_img37_Altes_Rathaus.jpg/500px-G%C3%B6ttingen_asv2022-06_img37_Altes_Rathaus.jpg">
+                    <p>Інтер’єр старої ратуші в Ґеттінґені, Нижня Саксонія, Німеччина.</p>
+                </div>
+                <div class="image-card">
+                    <h2>25 червня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Maritimes_Museum_Hamburg_%282024%29-L1005406.jpg/500px-Maritimes_Museum_Hamburg_%282024%29-L1005406.jpg">
+                    <p>Колишній «Кайшпайхер Б», одне з найстаріших збережених складських приміщень у порту Гамбурга, зараз є домівкою для Міжнародного морського музею Гамбурга[de], Німеччина. Музей відкрився 17 років тому, 25 червня 2008 року.</p>
+                </div>
+                <div class="image-card">
+                    <h2>26 червня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Gimbap_%28pixabay%29.jpg/500px-Gimbap_%28pixabay%29.jpg">
+                    <p>Кімбап — корейська страва, що готується з вареного рису, овочів, риби та м'яса.</p>
+                </div>
+                <div class="image-card">
+                    <h2>27 червня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Vitral_em_Igreja_Santa_Efigenia.jpg/500px-Vitral_em_Igreja_Santa_Efigenia.jpg">
+                    <p>Зображення Пресвятого Серця Ісуса в центрі вікна-троянди в базиліці «Пресвятого Таїнства» в Сан-Паулу, Бразилія. Сьогодні в Римсько-католицькій церкві свято Пресвятого Серця Господнього.</p>
+                </div>
+                <div class="image-card">
+                    <h2>28 червня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/MG_PA_6_Race%2C_1300_cm%C2%B3%2C_Bj._1936_%282008-06-28_Sp%29.jpg/500px-MG_PA_6_Race%2C_1300_cm%C2%B3%2C_Bj._1936_%282008-06-28_Sp%29.jpg">
+                    <p>Гоночний автомобіль на базі MG PA[en] з шестициліндровим двигуном об'ємом 1300 см³ в історичному паддоку Нюрбургрингу перед закритими боксами. Номерний знак змінено. Подія: «Фестиваль олдтаймерів» DAMC 05 2008.</p>
+                </div>
+                <div class="image-card">
+                    <h2>29 червня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Lavant_St._Peter_und_Paul_Hochaltar_01.jpg/500px-Lavant_St._Peter_und_Paul_Hochaltar_01.jpg">
+                    <p>Головний вівтар дочірньої церкви «Святих Петра і Павла» в Лаванті, Східний Тіроль, Австрія. У центрі триптиха зображено Святих Петра і Павла, що оточують Марію Помічницю християн. Сьогодні свято Святих Петра і Павла.</p>
+                </div>
+                <div class="image-card">
+                    <h2>30 червня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Strokkur%2C_%C3%81rea_geot%C3%A9rmica_de_Geysir%2C_Su%C3%B0urland%2C_Islandia%2C_2014-08-16%2C_DD_090.JPG/500px-Strokkur%2C_%C3%81rea_geot%C3%A9rmica_de_Geysir%2C_Su%C3%B0urland%2C_Islandia%2C_2014-08-16%2C_DD_090.JPG">
+                    <p>Виверження гейзера Строккюр (ісландською: «збій»), у геотермальній зоні Хейкадалюр, в регіоні Судурланд, південно-західна Ісландія.</p>
+                </div>
+                <div class="image-card">
+                    <h2>1 липня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/CN_Tower%2C_Toronto%2C_Canada_%28Unsplash_DJ_kOgH5u0o%29.jpg/500px-CN_Tower%2C_Toronto%2C_Canada_%28Unsplash_DJ_kOgH5u0o%29.jpg">
+                    <p>Телевізійна вежа «Сі-Ен Тауер», Торонто, Онтаріо, Канада. Сьогодні День Канади.</p>
+                </div>
+                <div class="image-card">
+                    <h2>2 липня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/011_The_lion_king_Tryggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/500px-011_The_lion_king_Tryggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg">
+                    <p>Портрет дикого лева (Panthera leo) Трюггве, сина Сі-Боя, у Національному парку Серенгеті, Танзанія.</p>
+                </div>
+                <div class="image-card">
+                    <h2>3 липня</h2>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Real_Monasterio_de_San_Juan_de_la_Pe%C3%B1a%2C_Huesca%2C_Espa%C3%B1a%2C_2023-01-05%2C_DD_48-50_HDR.jpg/500px-Real_Monasterio_de_San_Juan_de_la_Pe%C3%B1a%2C_Huesca%2C_Espa%C3%B1a%2C_2023-01-05%2C_DD_48-50_HDR.jpg">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <hr>
+        <p>Цю сторінку востаннє відредаговано о 00:00, 00 місяця 2025.</p>
+        <p>Текст доступний на умовах ліцензії <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk">Creative Commons Attribution-ShareAlike</a>; також можуть діяти додаткові умови. Детальніше див. <a href="{{url_for('privacy')}}">Умови використання</a>.</p>
+        <div class="footer-links">
+            <a href="{{url_for('privacy')}}">Політика конфіденційності</a>
+            <a href="{{url_for('about')}}">Про Енциклопедію+</a>
+            <a href="{{url_for('disclaimer')}}">Відмова від відповідальності</a>
+            <a href="{{url_for('feedback')}}">Зворотний зв’язок</a>
+            <a href="{{url_for('conduct')}}">Кодекс поведінки</a>
+            <a href="{{url_for('developers')}}">Розробники</a>
+            <a href="{{url_for('statistics')}}">Статистика</a>
+            <a href="{{url_for('cookie')}}">Куки</a>
+        </div>
+    </footer>
+    
+    <script>
+    function toggleDropdown(element) {
+        document.querySelectorAll('.menu-toggle').forEach(el => {
+        if (el !== element) el.classList.remove('active');
+        });
+        element.classList.toggle('active');
+    }
+
+    document.addEventListener('click', function (e) {
+        const toggle = e.target.closest('.menu-toggle');
+        if (!toggle) {
+        document.querySelectorAll('.menu-toggle').forEach(el => el.classList.remove('active'));
+        }
+    });
+
+    function toggleLangMenu() {
+        document.getElementById('lang-menu').classList.toggle('hidden');
+    }
+
+    function filterLangs(input) {
+        const filter = input.value.toLowerCase();
+        const items = document.querySelectorAll('.lang-menu li');
+        items.forEach(item => {
+            item.style.display = item.textContent.toLowerCase().includes(filter) ? 'block' : 'none';
+        });
+    }
+    document.addEventListener('click', function(event) {
+        const langMenu = document.getElementById('lang-menu');
+        const button = document.querySelector('.language-selector button');
+        const isClickInside = langMenu.contains(event.target) || button.contains(event.target);
+
+        if (!isClickInside) {
+            langMenu.classList.add('hidden');
+        }
+    });
+
+    </script>
+</body>
+</html>
